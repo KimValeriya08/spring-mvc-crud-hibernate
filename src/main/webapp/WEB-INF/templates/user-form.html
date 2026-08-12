@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Пользователь</title>
+</head>
+
+<body>
+
+<h1>Данные пользователя</h1>
+
+<form th:action="@{/users/save}"
+      th:object="${user}"
+      method="post">
+
+  <input type="hidden" th:field="*{id}">
+
+  <div>
+    <label>Имя:</label>
+    <input type="text" th:field="*{name}">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Фамилия:</label>
+    <input type="text" th:field="*{lastName}">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Возраст:</label>
+    <input type="number" th:field="*{age}">
+  </div>
+
+  <br>
+
+  <button type="submit">Сохранить</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/users}">Назад к списку</a>
+
+</body>
+</html>
