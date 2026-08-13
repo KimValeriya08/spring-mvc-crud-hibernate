@@ -1,6 +1,6 @@
 package org.example.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -19,26 +19,31 @@ import org.springframework.transaction.PlatformTransactionManager;
 @PropertySource("classpath:db.properties")
 public class DatabaseConfig {
 
-    @Value("${db.url}")
-    private String url;
+    private final Environment environment;
 
-    @Value("${db.username}")
-    private String username;
-
-    @Value("${db.password")
-    private String password;
-
-    @Value("${db.driver}")
-    private String driver;
+    public DatabaseConfig(Environment environment) {
+        this.environment = environment;
+    }
 
     @Bean
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
 
-        dataSource.setDriverClassName(driver);
-        dataSource.setUrl(url);
-        dataSource.setUsername(username);
-        dataSource.setPassword(password);
+        dataSource.setDriverClassName(
+                environment.getRequiredProperty("db.driver")
+        );
+
+        dataSource.setUrl(
+                environment.getRequiredProperty("db.url")
+        );
+
+        dataSource.setUsername(
+                environment.getRequiredProperty("db.username")
+        );
+
+        dataSource.setPassword(
+                environment.getRequiredProperty("db.password")
+        );
 
         return dataSource;
     }
