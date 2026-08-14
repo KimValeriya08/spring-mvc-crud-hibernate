@@ -1,6 +1,10 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "users")
@@ -11,12 +15,20 @@ public class User {
     private Long id;
 
     @Column(name = "name")
+    @NotBlank(message = "Имя не должно быть пустым")
+    @Pattern(regexp = "^[a-zA-Zа-яА-ЯёЁ]+$",
+            message = "Имя должно содержать только буквы")
     private String name;
 
     @Column(name = "last_name")
+    @NotBlank(message = "Фамилия не должна быть пустой")
+    @Pattern(regexp = "^[a-zA-Zа-яА-ЯёЁ]+$",
+            message = "Фамилия должна содержать только буквы")
     private String lastName;
 
     @Column(name = "age")
+    @Min(value = 1, message = "Возраст должен быть от 1 до 120")
+    @Max(value = 120, message = "Возраст должен быть от 1 до 120")
     private Integer age;
 
     public User() {

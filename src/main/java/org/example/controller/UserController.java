@@ -8,6 +8,8 @@ import org.example.model.User;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 @Controller
 public class UserController {
@@ -16,6 +18,11 @@ public class UserController {
 
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    @GetMapping("/")
+    public String redirectToUsers() {
+        return "redirect:/users";
     }
 
     @GetMapping("/users")
@@ -33,7 +40,12 @@ public class UserController {
     }
 
     @PostMapping("/users/save")
-    public String saveUser(@ModelAttribute("user") User user) {
+    public String saveUser(@Valid @ModelAttribute("user") User user,
+                           BindingResult bindingResult) {
+
+        if (bindingResult.hasErrors()) {
+            return "user-form";
+        }
 
         if (user.getId() == null) {
             userService.saveUser(user);
